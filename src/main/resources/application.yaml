@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/housing
+    username: naman
+    password: root
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10 # Tune based on your DB connections and app instances
+      minimum-idle: 5
+      connection-timeout: 30000 # 30 seconds
+
+  jpa:
+    hibernate:
+      # CRITICAL: Never use 'update' or 'create' in production.
+      # Use 'validate' and manage schema changes with a tool like Flyway or Liquibase.
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true # Makes logs readable during local debugging
+    show-sql: false # Keep false in prod to avoid log spamming
